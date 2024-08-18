@@ -1,22 +1,22 @@
+import Image from "next/image";
 import React from "react";
 
 function Hero() {
   return (
-    <section className="bg-gray-50">
+    <section className="bg-gray-50 flex items-center flex-col">
       <div className="mx-auto max-w-screen-xl px-4 py-32 lg:flex ">
         <div className="mx-auto max-w-xl text-center">
           <h1 className="text-3xl font-extrabold sm:text-5xl">
-            Understand User Flow.
+            Manage your Expense
             <strong className="font-extrabold text-primary sm:block">
-              {" "}
-              Increase Conversion.{" "}
+  
+              Control Your Money.
             </strong>
           </h1>
 
           <p className="mt-4 sm:text-xl/relaxed">
-            Welcome back to WalletWizard! Your data is
-            secure, and only you have access to it. If you don't have an
-            account, sign up now to start tracking your expenses and gain
+            Welcome back to WalletWizard !
+            Start tracking your expenses and gain
             control over your budget.
           </p>
 
