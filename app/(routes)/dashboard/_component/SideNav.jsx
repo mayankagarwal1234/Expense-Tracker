@@ -1,5 +1,5 @@
 import { UserButton } from '@clerk/nextjs';
-import { LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react';
+import { LayoutGrid, PiggyBank, ReceiptText, ShieldCheck, Store } from 'lucide-react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import React from 'react';
@@ -26,11 +26,12 @@ function SideNav() {
       path: '/dashboard/expenses',
     },
     {
-      id: 4,
-      name: 'Upgrade',
-      icon: ShieldCheck,
-      path: '/dashboard/upgrade',
-    },
+      id:4,
+      name:'About',
+      icon:Store,
+      path:'/dashboard/about', 
+    }
+    
   ];
 
   const pathname = usePathname();

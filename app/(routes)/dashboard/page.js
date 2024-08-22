@@ -38,46 +38,50 @@ function Dashboard() {
         .orderBy(desc(Budgets.id));
 
       setBudgetList(result);
-      getAllExpenses()
+      getAllExpenses();
     } catch (error) {
-
       setError(error);
     }
   };
+
   const getAllExpenses = async () => {
     if (!user) return;
 
     try {
-      const result = await db.select({
-        id: Expenses.id,
-        name: Expenses.name,
-        amount: Expenses.amount,
-        createdAt: Expenses.createdAt
-      }).from(Budgets)
+      const result = await db
+        .select({
+          id: Expenses.id,
+          name: Expenses.name,
+          amount: Expenses.amount,
+          createdAt: Expenses.createdAt,
+        })
+        .from(Budgets)
         .rightJoin(Expenses, eq(Budgets.id, Expenses.budgetId))
         .where(eq(Budgets.createdBy, user.primaryEmailAddress.emailAddress))
         .orderBy(desc(Expenses.id));
-      setexpensetList(result)
-    }
-    catch (error) {
+
+      setexpensetList(result);
+    } catch (error) {
       setError(error);
     }
   };
 
   return (
-    <div className='p-8'>
-      <h2 className='font-bold text-3xl'>Hi, {user?.fullName} 😊</h2>
-      <p className='text-gray-500'>Here is what your money is experiencing, Let us manage your Expense</p>
+    <div className='p-4 md:p-8'>
+      <h2 className='font-bold text-2xl md:text-3xl'>Hi, {user?.fullName} 😊</h2>
+      <p className='text-gray-500 text-sm md:text-base'>
+        Here is what your money is experiencing, Let us manage your Expense
+      </p>
       {error && <p className='text-red-500'>Error loading budget data: {error.message}</p>}
 
       <CardInfo budgetList={budgetList} />
       <div className='grid grid-cols-1 md:grid-cols-3 mt-6 gap-5'>
         <div className='md:col-span-2'>
           <BarChartDashboard budgetList={budgetList} />
-          <ExpenseLIstTable ExpensesList={expensesList} refreshData={()=>getBudgetList()}/>
+          <ExpenseLIstTable ExpensesList={expensesList} refreshData={getBudgetList} />
         </div>
         <div className='grid gap-3'>
-          <h2 className='font-bold text-lg'>Budget List</h2>
+          <h2 className='font-bold text-lg md:text-xl'>Budget List</h2>
           {budgetList.map((budget, index) => (
             <BudgetItem budget={budget} key={index} />
           ))}
